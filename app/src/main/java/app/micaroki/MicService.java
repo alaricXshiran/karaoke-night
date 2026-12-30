@@ -1,4 +1,4 @@
-package app.kareoki;
+package app.micaroki;
 
 import android.app.Notification;
 import android.app.NotificationChannel;
@@ -66,7 +66,7 @@ public class MicService extends Service {
         PendingIntent stop = PendingIntent.getService(this, 1,
                 new Intent(this, MicService.class).setAction(STOP), PendingIntent.FLAG_IMMUTABLE);
         return new Notification.Builder(this, "mic").setSmallIcon(R.drawable.ic_mic)
-                .setContentTitle("Kareoki mic is ready").setContentText("Tap to open settings")
+                .setContentTitle("Your mic is ready").setContentText("Tap to open settings")
                 .setContentIntent(open).setOngoing(true)
                 .addAction(new Notification.Action.Builder(null, "Stop", stop).build()).build();
     }
@@ -171,7 +171,7 @@ public class MicService extends Service {
     };
 
     private String report(int ms, int own) {
-        String app = " Kareoki's own part is about " + own + " ms.";
+        String app = " The app's own part is about " + own + " ms.";
         if (speaker == null) {
             settings.put(Settings.PHONE_MS, ms);
             return "This phone on its own: " + ms + " ms." + app + " Now connect your speaker and test again to compare.";

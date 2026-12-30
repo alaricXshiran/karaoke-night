@@ -1,4 +1,4 @@
-package app.kareoki;
+package app.micaroki;
 
 import org.robolectric.annotation.Implementation;
 import org.robolectric.annotation.Implements;

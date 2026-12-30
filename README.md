@@ -1,8 +1,10 @@
-# Kareoki
+# Micaroki
 
 Sing over YouTube with the phone as your mic. YouTube plays through a Bluetooth speaker, a floating
 button sits on top of it, and your voice goes to the same speaker. Android 10 or newer. No internet
 permission, no recording, about 1 MB.
+
+The app name is set in one place, `android:label` in `AndroidManifest.xml`. The Play Store documents repeat it.
 
 ## Build
 Open the folder in Android Studio and press Run, or `gradlew assembleRelease` (needs Android SDK 36,

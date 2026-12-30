@@ -1,8 +1,8 @@
-package app.kareoki;
+package app.micaroki;
 
 /** Native audio engine (engine.cpp). */
 final class Engine {
-    static { System.loadLibrary("kareoki"); }
+    static { System.loadLibrary("micaroki"); }
     private Engine() {}
     /** Returns null when running, otherwise the error. */
     static native String open(int micDeviceId);

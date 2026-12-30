@@ -1,4 +1,4 @@
-package app.kareoki;
+package app.micaroki;
 
 import static org.junit.Assert.*;
 import static org.robolectric.Shadows.shadowOf;
@@ -38,6 +38,8 @@ public class AppTest {
 
     @Before public void setUp() {
         FakeEngine.reset();
+        MicService.running = null;
+        MicService.testText = null;
         app = RuntimeEnvironment.getApplication();
         am = app.getSystemService(AudioManager.class);
         speaker(false);
@@ -195,6 +197,35 @@ public class AppTest {
         assertTrue(shows(v, "Microphone allowed"));
         assertTrue(shows(v, "Can float over YouTube"));
     }
+    @Test public void noticeIsShownUntilAgreed() {
+        Robolectric.buildActivity(MainActivity.class).setup();
+        android.app.AlertDialog d = org.robolectric.shadows.ShadowAlertDialog.getLatestAlertDialog();
+        String m = shadowOf(d).getMessage().toString();
+        assertTrue(m.contains("responsible for having the right"));
+        assertTrue(m.contains("not made, endorsed or sponsored by YouTube"));
+        d.getButton(android.content.DialogInterface.BUTTON_NEUTRAL).performClick();
+        assertTrue("reading the agreement keeps the notice open", d.isShowing());
+        d.getButton(android.content.DialogInterface.BUTTON_POSITIVE).performClick();
+        shadowOf(Looper.getMainLooper()).idle();
+        org.robolectric.shadows.ShadowAlertDialog.reset();
+        Robolectric.buildActivity(MainActivity.class).setup();
+        assertNull(org.robolectric.shadows.ShadowAlertDialog.getLatestAlertDialog());
+    }
+    @Test public void overlayStepShowsAPictureThenOpensTheSetting() {
+        MainActivity a = Robolectric.buildActivity(MainActivity.class).setup().get();
+        click(a.findViewById(android.R.id.content), "2. Allow floating over YouTube");
+        assertNull(shadowOf(a).getNextStartedActivity());
+        android.app.AlertDialog d = org.robolectric.shadows.ShadowAlertDialog.getLatestAlertDialog();
+        d.getButton(android.content.DialogInterface.BUTTON_POSITIVE).performClick();
+        shadowOf(Looper.getMainLooper()).idle();
+        assertEquals(android.provider.Settings.ACTION_MANAGE_OVERLAY_PERMISSION, shadowOf(a).getNextStartedActivity().getAction());
+    }
+    @Test public void missingSettingsScreenDoesNotCrash() {
+        shadowOf(app).checkActivities(true);
+        MainActivity a = Robolectric.buildActivity(MainActivity.class).setup().get();
+        click(a.findViewById(android.R.id.content), "3. Connect your speaker (cable is fastest)");
+        assertEquals("Please open your phone's Settings app", org.robolectric.shadows.ShadowToast.getTextOfLatestToast());
+    }
     @Test public void explainsTheMicBeforeAndroidAsks() {
         MainActivity a = Robolectric.buildActivity(MainActivity.class).setup().get();
         click(a.findViewById(android.R.id.content), "1. Allow the microphone");
@@ -218,6 +249,10 @@ public class AppTest {
     public void screensDraw() throws Exception {
         MainActivity a = Robolectric.buildActivity(MainActivity.class).setup().get();
         save(a.findViewById(android.R.id.content), "main");
+        OverlayGuide g = new OverlayGuide(a);
+        g.measure(View.MeasureSpec.makeMeasureSpec(1000, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+        g.layout(0, 0, g.getMeasuredWidth(), g.getMeasuredHeight());
+        save(g, "guide");
         speaker(true);
         start(null);
         java.lang.reflect.Field o = MicService.class.getDeclaredField("overlay"), r = Overlay.class.getDeclaredField("root");

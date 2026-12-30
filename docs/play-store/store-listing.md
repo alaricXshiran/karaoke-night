@@ -5,7 +5,7 @@ Copy each block into Play Console > Grow users > Store listing.
 ## App name
 
 ```
-Kareoki: Live Karaoke Mic
+Micaroki: Phone to Speaker
 ```
 
 ## Short description
@@ -19,7 +19,7 @@ Turn your phone into a live karaoke mic for your speaker. Offline, no recording.
 ```
 Sing along through your own speaker, using the phone you already have as the microphone.
 
-Connect your phone to a Bluetooth or wired speaker, start the mic, and open the song you want to sing. Kareoki plays your voice through the same speaker while small floating controls stay on top, so you can keep reading the lyrics.
+Connect your phone to a Bluetooth or wired speaker, start the mic, and open the song you want to sing. Micaroki plays your voice through the same speaker while small floating controls stay on top, so you can keep reading the lyrics.
 
 WHAT IT DOES
 • Plays your voice live through the connected speaker
@@ -37,14 +37,14 @@ GOOD TO KNOW
 • Bluetooth adds a delay that depends on your phone and speaker. A cable or your speaker's low-delay mode gives the best result.
 • The filter reduces music but cannot remove all of it. Hold the phone close to your mouth and away from the speaker.
 • Start with the volume low to avoid feedback.
-• Kareoki does not include songs, videos or lyrics.
+• Micaroki does not include songs, videos or lyrics. You are responsible for the songs you use.
 
 PERMISSIONS
 • Microphone: to hear you sing, only after you start the mic
 • Display over other apps: to show the floating controls
 • Notifications: to show that the mic is on and let you stop it
 
-Kareoki is an independent app. It is not made, endorsed or sponsored by YouTube or Google. YouTube is a trademark of Google LLC.
+Micaroki is an independent app. It is not made, endorsed or sponsored by YouTube or Google. YouTube is a trademark of Google LLC.
 ```
 
 ## Other fields

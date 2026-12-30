@@ -1,4 +1,4 @@
-package app.kareoki;
+package app.micaroki;
 
 import android.content.Context;
 import android.content.SharedPreferences;

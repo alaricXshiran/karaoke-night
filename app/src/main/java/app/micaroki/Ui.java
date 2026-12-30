@@ -1,4 +1,4 @@
-package app.kareoki;
+package app.micaroki;
 
 import android.content.Context;
 import android.graphics.drawable.GradientDrawable;
@@ -12,6 +12,8 @@ final class Ui {
             DIM = 0xFFB9B0C8, RED = 0xFFE5484D;
     private Ui() {}
 
+    /** The app's name, set only in AndroidManifest.xml. */
+    static String name(Context c) { return c.getApplicationInfo().loadLabel(c.getPackageManager()).toString(); }
     static int dp(Context c, float v) { return Math.round(v * c.getResources().getDisplayMetrics().density); }
     static void padForBars(View v, android.view.WindowInsets in) {
         if (android.os.Build.VERSION.SDK_INT >= 30) {

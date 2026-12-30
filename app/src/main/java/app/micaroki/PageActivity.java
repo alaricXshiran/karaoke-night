@@ -1,4 +1,4 @@
-package app.kareoki;
+package app.micaroki;
 
 import android.app.Activity;
 import android.os.Bundle;

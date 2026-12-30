@@ -3,7 +3,7 @@
 #include <jni.h>
 #include <mutex>
 #include "voice_dsp.h"
-#define LOG(...) __android_log_print(ANDROID_LOG_INFO, "Kareoki", __VA_ARGS__)
+#define LOG(...) __android_log_print(ANDROID_LOG_INFO, "Micaroki", __VA_ARGS__)
 
 namespace {
 VoicePipe pipe_;
@@ -73,7 +73,7 @@ AAudioStreamBuilder* builder(aaudio_direction_t dir, int device) {
 }
 }  // namespace
 
-#define FN(r, name) extern "C" JNIEXPORT r JNICALL Java_app_kareoki_Engine_##name
+#define FN(r, name) extern "C" JNIEXPORT r JNICALL Java_app_micaroki_Engine_##name
 
 FN(jstring, open)(JNIEnv* env, jclass, jint mic) {
     std::lock_guard<std::mutex> g(lock_);
@@ -120,9 +120,13 @@ FN(void, set)(JNIEnv*, jclass, jfloat gain, jfloat filter, jfloat gateDb, jfloat
     p.gain = gain; p.filter = filter; p.gateDb = gateDb; p.echo = echo; p.muted = muted;
 }
 FN(jfloat, level)(JNIEnv*, jclass) { return pipe_.dsp.inLevelDb; }
-FN(void, startTest)(JNIEnv*, jclass) { if (test_.state != 1) test_.start(); }
+FN(void, startTest)(JNIEnv*, jclass) {
+    std::lock_guard<std::mutex> g(lock_);  // never restart while a result is being worked out
+    if (test_.state != 1) test_.start();
+}
 FN(jint, testState)(JNIEnv*, jclass) { return test_.state; }
 FN(jfloat, testResult)(JNIEnv*, jclass) {
+    std::lock_guard<std::mutex> g(lock_);
     const float ms = test_.analyse();
     test_.state = 0;
     return ms;

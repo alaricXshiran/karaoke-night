@@ -190,19 +190,21 @@ public:
     }
     // Median delay in ms, or -1 when the chirps were not heard clearly.
     float analyse() const {
-        std::vector<float> ref(kChirp), hits;
-        for (int i = 0; i < kChirp; i++) ref[i] = chirp(i);
+        // Searches at 12 kHz: plenty for a 4 kHz chirp and 16 times less work.
+        constexpr int D = 4, len = kChirp / D, gap = kGap / D, lags = gap - len;
+        std::vector<float> ref(len, 0.f), s(gap), hits;
+        for (int i = 0; i < kChirp; i++) ref[i / D] += chirp(i);
         for (int c = 0; c < kCount; c++) {
-            const float* s = rec_.data() + c * kGap;
-            const int lags = kGap - kChirp;
+            std::fill(s.begin(), s.end(), 0.f);
+            for (int i = 0; i < kGap; i++) s[i / D] += rec_[c * kGap + i];
             float best = 0; int at = 0; double sum = 0;
             for (int l = 0; l < lags; l++) {
                 float v = 0;
-                for (int i = 0; i < kChirp; i++) v += s[l + i] * ref[i];
+                for (int i = 0; i < len; i++) v += s[l + i] * ref[i];
                 v = std::fabs(v); sum += v;
                 if (v > best) { best = v; at = l; }
             }
-            if (best > 1e-4f && best > 8.0 * sum / lags) hits.push_back(at * 1000.f / kRate);
+            if (best > 4e-4f && best > 8.0 * sum / lags) hits.push_back(at * 1000.f * D / kRate);
         }
         if (hits.size() < 3) return -1.f;
         std::sort(hits.begin(), hits.end());

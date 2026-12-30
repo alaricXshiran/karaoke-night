@@ -1,16 +1,16 @@
 # Play Console answers
 
-These answers describe Kareoki as it is now: offline and without ads. `tests/play_store_docs_test.py` compares them with the app's code. Rules were read on Google's own pages in December 2026; each one is linked.
+These answers describe Micaroki as it is now: offline and without ads. `tests/play_store_docs_test.py` compares them with the app's code. Rules were read on Google's own pages in December 2026; each one is linked.
 
 ## App facts
 
 | Fact | Value |
 |---|---|
-| Package name | app.kareoki |
+| Package name | app.micaroki |
 | Minimum Android | API 29 |
 | Target Android | API 36 |
 
-The package name cannot be changed after the first upload. New apps must [target API 36](https://developer.android.com/google/play/requirements/target-sdk), which Kareoki does.
+The package name cannot be changed after the first upload. New apps must [target API 36](https://developer.android.com/google/play/requirements/target-sdk), which Micaroki does.
 
 ## Permissions
 
@@ -28,11 +28,11 @@ Google asks for a [description, the effect of an interruption, and a video](http
 
 - **Type:** microphone
 - **Use case:** pick the microphone or audio input option. If none fits, enter "Live karaoke microphone".
-- **What it does:** "The user taps Start the mic. Kareoki then plays their voice live through the connected speaker while they read lyrics in another app. Audio is processed in memory on the device and is never saved or sent. A notification is shown the whole time and has a Stop button."
+- **What it does:** "The user taps Start the mic. Micaroki then plays their voice live through the connected speaker while they read lyrics in another app. Audio is processed in memory on the device and is never saved or sent. A notification is shown the whole time and has a Stop button."
 - **If it is delayed or interrupted:** "The singer's voice cuts out in the middle of a song. The feature is live, so it cannot be postponed."
 - **Video link:** [[FGS_VIDEO_URL]]
 
-Video to film on a real phone, about 30 seconds: open Kareoki, tap Start the mic, show the notification and the floating button, go to the home screen, sing so that the speaker is heard, then tap Stop in the notification. An unlisted YouTube link works. Leave out copyrighted music.
+Video to film on a real phone, about 30 seconds: open Micaroki, tap Start the mic, show the notification and the floating button, go to the home screen, sing so that the speaker is heard, then tap Stop in the notification. An unlisted YouTube link works. Leave out copyrighted music.
 
 ## App content forms
 
@@ -49,13 +49,13 @@ Video to film on a real phone, about 30 seconds: open Kareoki, tap Start the mic
 | [Health](https://support.google.com/googleplay/android-developer/answer/14738291) | "My app doesn't provide any health features" |
 | Government app, news app | No |
 
-**Why Data safety is "No":** Google counts data as [collected when the app sends it off the device](https://support.google.com/googleplay/android-developer/answer/10787469?hl=en). Kareoki processes sound on the phone and has no internet access. The voice does travel to the user's own Bluetooth speaker, as with any audio app. Google's page does not mention that case; "No" is our reading of it.
+**Why Data safety is "No":** Google counts data as [collected when the app sends it off the device](https://support.google.com/googleplay/android-developer/answer/10787469?hl=en). Micaroki processes sound on the phone and has no internet access. The voice does travel to the user's own Bluetooth speaker, as with any audio app. Google's page does not mention that case; "No" is our reading of it.
 
 ## YouTube
 
-- Kareoki does not use YouTube's API, download anything, block ads, or read or change YouTube's screen. Keep it that way: Play bans apps that [interfere with other apps or break a service's terms](https://support.google.com/googleplay/android-developer/answer/16559646).
+- Micaroki does not use YouTube's API, download anything, block ads, or read or change YouTube's screen. Keep it that way: Play bans apps that [interfere with other apps or break a service's terms](https://support.google.com/googleplay/android-developer/answer/16559646).
 - Keep "YouTube" and "YT" out of the app name and icon, and never use the logo. Saying that the app works with YouTube is fine under [YouTube's branding rules](https://developers.google.com/youtube/terms/branding-guidelines?hl=en), which are written for apps that use its API but are a safe guide here.
-- [YouTube's terms](https://www.youtube.com/static?template=terms) allow personal use only, so do not advertise Kareoki for bars or public events.
+- [YouTube's terms](https://www.youtube.com/static?template=terms) allow personal use only, so do not advertise Micaroki for bars or public events.
 
 ## Before the first upload
 

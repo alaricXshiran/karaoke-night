@@ -1,4 +1,4 @@
-package app.kareoki;
+package app.micaroki;
 
 import android.content.Context;
 import android.content.Intent;
@@ -44,7 +44,7 @@ final class Overlay {
         bubble.setPadding(pad, pad, pad, pad);
         bubbleBg = Ui.round(Ui.CARD, Ui.dp(c, 28));
         bubble.setBackground(bubbleBg);
-        bubble.setContentDescription("Kareoki mic controls");
+        bubble.setContentDescription("Mic controls");
         root.addView(bubble, new LinearLayout.LayoutParams(Ui.dp(c, 56), Ui.dp(c, 56)));
 
         panel = new ScrollView(c);
@@ -64,7 +64,7 @@ final class Overlay {
         Ui.slider(box, c, "Ignore the speaker (higher = sing closer)", Settings.CLOSE, settings, ch);
         Ui.slider(box, c, "Voice filter", Settings.FILTER, settings, ch);
         Ui.slider(box, c, "Echo effect", Settings.ECHO, settings, ch);
-        box.addView(Ui.button(c, "Stop Kareoki", Ui.CARD, Ui.TEXT, v ->
+        box.addView(Ui.button(c, "Stop the mic", Ui.CARD, Ui.TEXT, v ->
                 c.startService(new Intent(c, MicService.class).setAction(MicService.STOP))), Ui.row(c, 8));
         LinearLayout.LayoutParams pp = new LinearLayout.LayoutParams(Ui.dp(c, 270), -2);
         pp.topMargin = Ui.dp(c, 8);
