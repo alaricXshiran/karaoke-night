@@ -59,11 +59,7 @@ Video to film on a real phone, about 30 seconds: open Micaroki, tap Start the mi
 
 ## Before the first upload
 
-1. Publish the two files in `pages/` as web pages. Google wants a public page, not a PDF.
-2. Replace every value in double square brackets.
-3. Build a signed release bundle (.aab), and back up the upload key and its password outside the repository.
-4. Run `python3 tests/play_store_docs_test.py --release`. It fails while any value is missing.
-5. If the Play account is personal and was created after 13 November 2023, run a closed test with [at least 12 testers for 14 days in a row](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en-GB) before asking for production access.
+Follow `publish-steps.md`. When every value in double square brackets is filled in, run `python3 tests/play_store_docs_test.py --release`, then rebuild the bundle, because the app contains the policy and agreement pages.
 
 Google shows a personal account's [developer name, legal name, country and developer email](https://support.google.com/googleplay/android-developer/answer/13628312?hl=en) publicly. An account that earns money also shows its full address, so check this before adding ads.
 

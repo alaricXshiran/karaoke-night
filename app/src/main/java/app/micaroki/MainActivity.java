@@ -72,7 +72,7 @@ public class MainActivity extends Activity {
 
         l.addView(link("Privacy policy", PageActivity.PRIVACY), Ui.row(this, 24));
         l.addView(link("User agreement", PageActivity.AGREEMENT), Ui.row(this, 0));
-        TextView about = Ui.text(this, "Version 0.3. Works offline and records nothing. Voice filter: RNNoise (tap for licence).", 12, Ui.DIM);
+        TextView about = Ui.text(this, "Version 1.0. Works offline and records nothing. Voice filter: RNNoise (tap for licence).", 12, Ui.DIM);
         about.setPadding(0, Ui.dp(this, 12), 0, Ui.dp(this, 12));
         about.setOnClickListener(v -> about.setText(licence()));
         l.addView(about, Ui.row(this, 4));

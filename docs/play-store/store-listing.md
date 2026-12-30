@@ -59,12 +59,13 @@ Micaroki is an independent app. It is not made, endorsed or sponsored by YouTube
 | App icon | graphics/icon-512.png |
 | Feature graphic | graphics/feature-graphic.png |
 
-## Phone screenshots (still to take)
+## Phone screenshots
 
-Play needs at least two. Take them on a real phone, in portrait, as PNG or JPEG:
+Play needs at least two, and these are ready in `graphics/`:
 
-1. The main screen with the mic, floating controls and speaker all ticked.
-2. The floating controls open over the phone's home screen.
-3. The delay test result.
+1. `screenshot-1-main.png`: the main screen
+2. `screenshot-2-setup-guide.png`: the guide for the floating controls
 
-Do not show YouTube's logo, a video, or lyrics in a screenshot. Those belong to other people, and Play can reject a listing for using them.
+Two more would help the listing. Take them on a real phone with the speaker connected: the floating controls over a plain home screen, and a delay test result.
+
+Do not show YouTube's logo, a video, lyrics or other companies' logos in a screenshot. Those belong to other people, and Play can reject a listing for using them.
